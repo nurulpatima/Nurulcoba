@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mau Berteman?</title>
+    <style>
+        body {
+            background-color: #1a1a1a; /* Hitam */
+            color: #ff85a1; /* Pink Lucu */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            border: 3px solid #ff85a1;
+            border-radius: 20px;
+            background-color: #262626;
+            box-shadow: 0 0 20px rgba(255, 133, 161, 0.5);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #000;
+        }
+
+        .sticker {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff85a1;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff4d7d;
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: #ccc;
+            position: absolute;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sticker">✨ ʕ•ᴥ•ʔ ✨</div>
+        <h1>Maukah kamu berteman denganku?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="congrats()">MAU! ✨</button>
+            <button id="noBtn" onmouseover="moveButton()">Nggak.</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function congrats() {
+            alert("YAY! Sekarang kita bestie! 💖✨");
+            document.querySelector('.container').innerHTML = `
+                <div class="sticker">🌈 ヾ(≧▽≦*)o 🌈</div>
+                <h1>TERIMA KASIH BESTIE!</h1>
+                <p style="color: white;">Kamu tidak bisa menolak persahabatan ini, hehe.</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
